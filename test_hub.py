@@ -1,0 +1,64 @@
+import os
+import unittest
+from knowledge_hub import KnowledgeHub
+
+class TestKnowledgeHub(unittest.TestCase):
+
+    def setUp(self):
+        self.test_file = "test_notes.json"
+
+        if os.path.exists(self.test_file) :
+            os.remove(self.test_file)
+
+        self.hub = KnowledgeHub(self.test_file)
+
+    def tearDown(self):
+        if os.path.exists(self.test_file) :
+            os.remove(self.test_file)
+
+    def test_create_note(self):
+
+        self.hub.create_note("python","code","test the code")
+        notes = self.hub.get_all_notes()
+
+        self.assertEqual(len(notes),1)
+        self.assertEqual(notes[0]["id"],1)
+        self.assertEqual(notes[0]["title"],"python")
+        self.assertEqual(notes[0]["category"],"code")        
+        self.assertEqual(notes[0]["content"],"test the code")
+
+    def test_get_note(self):
+
+        self.hub.create_note("python","code","test the code")
+
+        note = self.hub.get_note(1)
+
+        self.assertIsNotNone(note)
+        self.assertEqual(note["title"],"python")
+        self.assertEqual(note["category"],"code")        
+        self.assertEqual(note["content"],"test the code")
+
+    def test_get_missing_note(self):
+
+        self.hub.create_note("python","code","test the code")
+        
+        note = self.hub.get_note(99)
+        self.assertIsNone(note)
+
+    def test_delete_note(self):
+
+        self.hub.create_note("a","b","c")
+
+        self.assertTrue(self.hub.delete_note(1))
+        self.assertIsNone(self.hub.get_note(1))
+        self.assertEqual(len(self.hub.get_all_notes()), 0)
+
+    def test_delete_missing_note(self):
+
+        self.hub.create_note("a","b","c")
+        
+        self.assertFalse(self.hub.delete_note(99))
+
+
+if __name__ == "__main__" :
+    unittest.main()
