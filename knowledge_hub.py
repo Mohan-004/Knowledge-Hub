@@ -23,34 +23,20 @@ class KnowledgeHub :
         for i in self.file_save :
             if i["id"] == node :
                 del self.file_save[count]
-                f = 1
+                return True
             count += 1
-
-        if not f :
-            print("\nNote not found!")
+        return False
 
 
-    def view_all_notes(self):
-        if not len(self.file_save) :
-            print("\nNo notes available to view!")
-            return
-        print("\nID\t\tTITLE\t\tCATEGORY")
-        print("------------------------------------")
-        for i in self.file_save :
-            print(f"\n{i["id"]}\t\t{i["title"]}\t\t{i["category"]}")
-
-
-    def view_specific_note(self,node):
+    def get_all_notes(self):
+        return self.file_save
         
-        f = 0
+
+
+    def get_note(self,node):
         for i in self.file_save :
             if i["id"] == node :
-                f = 1
-                print()
-                print(f"id : {i["id"]}")
-                print(f"title : {i["title"]}")
-                print(f"category : {i["category"]}")
-                print(f"content :-\n{i["content"]}")
-        if not f :
-            print("\nNote not found!")
+                return i
+                
+        return None
 

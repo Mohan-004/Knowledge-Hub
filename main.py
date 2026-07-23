@@ -2,14 +2,6 @@ from knowledge_hub import KnowledgeHub
 
 print("Welcome to Knowledge Hub\n")
 Notes = KnowledgeHub()
-# try :
-#   filename = input("Enter a filename to load any saves : ")
-#   with open(filename, "r") as file :
-#     Notes.file_save = json.load(file)
-#     Notes.id = len(Notes.file_save)
-
-# except :
-#   print("\nNo file exists withe that name !")
 
 while True :
   print("\n\tMenu:")
@@ -57,16 +49,32 @@ while True :
       while True :
           try :
               node = int(input("\nEnter a node id to view : "))
-              if node < 0:
+              if node <= 0:
                   print("\nInvalid input!")
                   continue
               break
           except ValueError :
               print("\nInvalid input!")
-      Notes.view_specific_note(node)
+      note = Notes.get_note(node)
+
+      if not note :
+            print("\nNote not found!")
+      else :
+            print()
+            print(f"id : {note["id"]}")
+            print(f"title : {note["title"]}")
+            print(f"category : {note["category"]}")
+            print(f"content :-\n{note["content"]}")
 
     elif choice == 3 :
-      Notes.view_all_notes()
+      notes = Notes.get_all_notes()
+      if notes:
+            print("\nID\t\tTITLE\t\tCATEGORY")
+            print("------------------------------------")
+            for i in notes :
+                print(f"\n{i["id"]}\t\t{i["title"]}\t\t{i["category"]}")
+      else :
+            print("\nNotes not found!")
 
     elif choice == 4 :
       if Notes.is_empty() :
@@ -76,13 +84,17 @@ while True :
       while True :
           try :
               node = int(input("\nEnter a note id to delete : "))
-              if node < 0 :
+              if node <= 0 :
                   print("\nInvalid input!")
                   continue
               break
           except ValueError :
               print("\nInvalid input!")
-      Notes.delete_note(node)
+      if Notes.delete_note(node) :
+            print("\nNote Deleted successfully!")
+
+      else :
+            print("\nNote not found to Delete!")
 
     elif choice == 5 :
       print("\nExited successfully!")
