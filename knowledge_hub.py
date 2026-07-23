@@ -23,12 +23,14 @@ class KnowledgeHub :
         }
 
         self.file_save.append(note)
+        self.save_notes()
 
     def delete_note(self,node):
         count = 0
         for i in self.file_save :
             if i["id"] == node :
                 del self.file_save[count]
+                self.save_notes()
                 return True
             count += 1
         return False
