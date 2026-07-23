@@ -1,7 +1,7 @@
 from knowledge_hub import KnowledgeHub
 
 print("Welcome to Knowledge Hub\n")
-Notes = KnowledgeHub()
+Notes = KnowledgeHub("test_notes.json")
 
 while True :
   print("\n\tMenu:")
@@ -48,7 +48,7 @@ while True :
       
       while True :
           try :
-              node = int(input("\nEnter a node id to view : "))
+              node = int(input("\nEnter a note id to view : "))
               if node <= 0:
                   print("\nInvalid input!")
                   continue
@@ -70,9 +70,9 @@ while True :
       notes = Notes.get_all_notes()
       if notes:
             print("\nID\t\tTITLE\t\tCATEGORY")
-            print("------------------------------------")
+            print("--------------------------------------------")
             for i in notes :
-                print(f"\n{i["id"]}\t\t{i["title"]}\t\t{i["category"]}")
+                print(f"{i["id"]}\t\t{i["title"]}\t\t{i["category"]}")
       else :
             print("\nNotes not found!")
 
@@ -97,6 +97,7 @@ while True :
             print("\nNote not found to Delete!")
 
     elif choice == 5 :
+      Notes.save_notes()
       print("\nExited successfully!")
       break
 

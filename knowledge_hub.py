@@ -1,7 +1,13 @@
+from storage import Storage
+
 class KnowledgeHub :
-    def __init__(self):
-        self.id = 0
-        self.file_save =[]
+    def __init__(self,filename):
+        self.Storage = Storage(filename)
+        self.file_save = self.Storage.load()
+        if self.file_save :
+            self.id = max([note["id"] for note in self.file_save])
+        else :
+            self.id = 0
 
     def is_empty(self):
         return not self.file_save
@@ -31,6 +37,9 @@ class KnowledgeHub :
     def get_all_notes(self):
         return self.file_save
         
+
+    def save_notes(self):
+        self.Storage.save(self.file_save)
 
 
     def get_note(self,node):
