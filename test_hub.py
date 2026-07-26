@@ -86,6 +86,22 @@ class TestKnowledgeHub(unittest.TestCase):
         self.assertIsNone(new_hub.get_note(1))
         self.assertListEqual(notes,[])
 
+    def test_new_note_gets_highest_id_after_deletion_and_restart(self):
+
+        self.hub.create_note("a","b","c")
+        self.hub.create_note("a","b","c")
+        self.hub.create_note("a","b","c")
+
+        deleted = self.hub.delete_note(2)
+
+        self.assertTrue(deleted)
+
+        new_hub = KnowledgeHub(self.test_file)
+
+        new_hub.create_note("a","b","c")
+
+        self.assertEqual(new_hub.id,4)
+
 
 if __name__ == "__main__" :
     unittest.main()
