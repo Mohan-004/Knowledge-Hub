@@ -60,7 +60,7 @@ class TestKnowledgeHub(unittest.TestCase):
         self.assertFalse(self.hub.delete_note(99))
 
     def test_persistence_after_restart(self):
-
+    
         self.hub.create_note("a","b","c")
 
         new_hub = KnowledgeHub(self.test_file)
