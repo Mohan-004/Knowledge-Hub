@@ -59,6 +59,33 @@ class TestKnowledgeHub(unittest.TestCase):
         
         self.assertFalse(self.hub.delete_note(99))
 
+    def test_persistence_after_restart(self):
+
+        self.hub.create_note("a","b","c")
+
+        new_hub = KnowledgeHub(self.test_file)
+
+        note = new_hub.get_note(1)
+        self.assertIsNotNone(note)
+        self.assertEqual(note["title"],"a")
+        self.assertEqual(note["category"],"b")
+        self.assertEqual(note["content"],"c")
+        self.assertEqual(note["id"],1)
+
+    def test_deleted_note_stays_deleted_after_restart(self):
+
+        self.hub.create_note("a","b","c")
+
+        deleted = self.hub.delete_note(1)
+
+        new_hub = KnowledgeHub(self.test_file)
+
+        notes = new_hub.get_all_notes()
+
+        self.assertTrue(deleted)
+        self.assertIsNone(new_hub.get_note(1))
+        self.assertListEqual(notes,[])
+
 
 if __name__ == "__main__" :
     unittest.main()
