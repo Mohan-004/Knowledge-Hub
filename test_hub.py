@@ -98,9 +98,7 @@ class TestKnowledgeHub(unittest.TestCase):
 
         new_hub = KnowledgeHub(self.test_file)
 
-        new_hub.create_note("a","b","c")
-
-        self.assertEqual(new_hub.id,4)
+        self.assertEqual(new_hub.create_note("a","b","c"),4)
 
 
 if __name__ == "__main__" :
