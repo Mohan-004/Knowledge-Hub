@@ -2,25 +2,33 @@
 
 A command-line personal knowledge management system built in Python, evolving progressively into a full backend application.
 
-## Current Features (V4)
+## Current Features (V5)
 
-- Create, view, and delete notes with title, category, and content
-- Modular architecture separating business logic from CLI and storage
-- JSON-based persistence — notes survive application restarts
-- Automated test suite using `unittest`
+- Create, view, update, and delete notes
+- Organize notes using titles, categories, and multiline content
+- Modular architecture separating CLI, business logic, and persistence
+- SQLite relational database persistence
+- Automatically generated note IDs using SQLite
+- Partial note updates — unchanged fields are preserved
+- Automated regression tests using `unittest`
 
 ## Project Structure
-main.py → CLI interaction
-knowledge_hub.py → Core business logic (KnowledgeHub class)
-storage.py → JSON persistence layer
-test_hub.py → Unit tests
+
+main.py → CLI interaction  
+knowledge_hub.py → Core application/business logic  
+sqlite_storage.py → SQLite persistence layer  
+test_hub.py → Automated tests  
+knowledge_hub.db → Local runtime database (ignored by Git)
 
 ## Tech Stack
 
 - Python 3
-- OOP (Class-based design)
-- JSON for persistence
-- `unittest` for automated testing
+- Object-Oriented Programming
+- SQLite
+- SQL
+- Python `sqlite3`
+- `unittest`
+- Git / GitHub
 
 ## How to Run
 
@@ -32,17 +40,27 @@ python main.py
 
 - **V1** — Basic CLI note-taking application
 - **V2** — Modularization: separated CLI, business logic, and storage
-- **V3** — JSON persistence: notes now survive restarts
+- **V3** — JSON persistence: notes survive application restarts
 - **V4** — Automated test suite for core functionality
+- **V5** — Migrated persistence from JSON to SQLite and completed CRUD operations
 
 ## Roadmap
 
-- **V5** — SQLite relational database storage
-- **V6+** — REST API with FastAPI, PostgreSQL, authentication, and eventually semantic search using embeddings
+- **V6** — Search, filtering, and application improvements
+- **V7+** — REST API with FastAPI
+- PostgreSQL and multi-user support
+- Authentication and authorization
+- Web frontend
+- Semantic search using embeddings
+- AI-assisted knowledge retrieval
 
 ## What I Learned
 
-- Separation of concerns in application architecture
-- Persistent storage design (JSON → moving to SQL)
-- Writing meaningful unit tests with proper isolation (`setUp`/`tearDown`)
-- Git branching workflow for feature-based development
+- Migrating an application from file-based JSON persistence to a relational database
+- Designing SQLite tables with primary keys, constraints, and auto-incrementing IDs
+- Writing parameterized SQL queries for CRUD operations
+- Using database connections, commits, cursors, and generated row IDs
+- Separating persistence logic from application logic
+- Preserving application behavior while replacing the underlying storage implementation
+- Updating regression tests after an architectural change
+- Managing feature branches and resolving Git workflow issues
