@@ -39,7 +39,8 @@ while True :
           lines.append(line)
       content = "\n".join(lines)
 
-      Notes.create_note(title, category, content)
+      id = Notes.create_note(title, category, content)
+      print(f"note created for {id} successfully!")
 
     elif choice == 2 :
       if Notes.is_empty() :

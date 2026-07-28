@@ -81,8 +81,3 @@ class SQLiteStorage :
 if __name__ == "__main__":
     storage = SQLiteStorage("knowledge_hub.db")
     print("Database created successfully!")
-    print(storage.insert_note("a","bb","ccc"))
-    print(storage.get_all_notes())
-    print(storage.get_note(3))
-    print(storage.delete_note(3))
-    print(storage.delete_note(99))
