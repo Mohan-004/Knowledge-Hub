@@ -20,3 +20,6 @@ class KnowledgeHub :
     def get_note(self,note_id):
         return self.storage.get_note(note_id)
 
+    def update_note(self,id, title=None, category=None, content = None) :
+         return self.storage.update_note(id, title, category, content)
+

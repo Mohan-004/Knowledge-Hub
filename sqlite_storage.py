@@ -75,6 +75,31 @@ class SQLiteStorage :
 
         return deleted
 
+    def update_note(self, id, title = None, category = None, content =  None):
+
+        connection = sqlite3.connect(self.database_name)
+
+        note = self.get_note(id)
+        if note is None:
+            return False
+        if title is None :
+            title = note["title"]
+        if category is None :
+            category = note["category"]
+        if content is None :
+            content = note["content"]
+
+        cursor = connection.execute("""
+                UPDATE notes
+                SET title = ?, category = ?, content = ?
+                WHERE id = ?
+            """,(title, category, content,id))
+
+        updated = cursor.rowcount > 0
+        connection.commit()
+        connection.close()
+        return updated
+
 
 
 

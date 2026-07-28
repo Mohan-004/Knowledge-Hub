@@ -5,12 +5,12 @@ Notes = KnowledgeHub("knowledge_hub.db")
 
 while True :
   print("\n\tMenu:")
-  print("\n1.Create Note\n2.View Specific Note\n3.View All Notes\n4.Delete Note\n5.Exit")
+  print("\n1.Create Note\n2.View Specific Note\n3.View All Notes\n4.Delete Note\n5.Update a Note\n6.Exit")
 
   try :
     choice = int(input("\nEnter your choice : "))
 
-    if choice <= 0 or choice > 5 :
+    if choice <= 0 or choice > 6 :
       print("\nInvalid choice !")
 
     elif choice == 1 :
@@ -98,6 +98,36 @@ while True :
             print("\nNote not found to Delete!")
 
     elif choice == 5 :
+        id = int(input("\nEnter a id to update : "))
+        note = Notes.get_note(id)
+        if not note :
+            print("\nInvalid Id !")
+        else :
+            print("\nEnter details or leave blank if update not required !")
+            title = input("\nEnter new title or blank : ")
+            if title == "":
+                title = None
+            category = input("\nEnter new category or blank : ")
+            if category == "":
+                category = None
+            lines = []
+            print("\nEnter your content\n\nEnter \"$\" when done")
+            while True :
+                line = input()
+                if line == "$" :
+                    break
+                lines.append(line)
+            content = "\n".join(lines)
+            if content.strip == "" :
+                content = None
+            status = Notes.update_note(id, title, category, content)
+            if status :
+                print("\nUpdated successfully!")
+            else :
+                print("\nUpdate not succeeded!")
+
+
+    elif choice == 6 :
       print("\nExited successfully!")
       break
 
